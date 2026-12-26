@@ -1,0 +1,32 @@
+name: Build Voxy Forge
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java 17 btw
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Donner la permission à Gradle
+        run: chmod +x gradlew
+
+      - name: Compiler le mod
+        run: ./gradlew build
+
+      - name: Sauvegarder le fichier .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxy-forge-jar
+          path: |
+            build/libs/*.jar
+            **/build/libs/*.jar
